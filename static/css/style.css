@@ -1,0 +1,463 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #14181f;
+  --muted: #5b6472;
+  --accent: #0b7a75;
+  --border: #d9dde3;
+  --con-bg: #0d1117;
+  --con-text: #ffffff;
+  --con-dim: white;
+  --img-h: clamp(120px, 26vh, 240px);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1319;
+    --surface: #171c24;
+    --text: #e8ecf1;
+    --muted: #9aa4b2;
+    --accent: #3cc7bd;
+    --border: #2a313c;
+    --con-bg: #070a0e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1319;
+  --surface: #171c24;
+  --text: #e8ecf1;
+  --muted: #9aa4b2;
+  --accent: #3cc7bd;
+  --border: #2a313c;
+  --con-bg: #070a0e;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  height: 100%;
+}
+body {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+header {
+  flex: 0 0 auto;
+  padding: 14px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  /* card | seta | card | seta | card */
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  /* 3 linhas compartilhadas pelos cards: título | imagem | console.
+     Assim cada parte fica alinhada horizontalmente entre os três cards. */
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 16px;
+}
+section {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 40px; /* altura do interruptor; reserva igual em todos os cards */
+}
+.etapa span {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+.etapa h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+/* Interruptor liga/desliga */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 40px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--text);
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.switch svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.switch .placa {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 5;
+}
+.switch .parafuso {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+.switch .pos-off {
+  --cor: #d64545; /* vermelho = desligado */
+}
+.switch .pos-on {
+  --cor: #2fb15a; /* verde = ligado */
+  display: none;
+}
+.switch input:checked + svg .pos-off {
+  display: none;
+}
+.switch input:checked + svg .pos-on {
+  display: inline;
+}
+.switch .face-plana {
+  fill: var(--cor);
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.switch .face-alta {
+  fill: var(--cor);
+  fill-opacity: 0.3;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.switch .lado {
+  fill: var(--cor);
+  fill-opacity: 0.6;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.switch .simbolo,
+.switch .simbolo-claro {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.switch .simbolo {
+  stroke: currentColor;
+}
+.switch .simbolo-claro {
+  stroke: #fff;
+}
+.switch input:focus-visible + svg {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+/* Setas de fluxo: ocupam a própria coluna do grid, entre os cards,
+   centralizadas na vertical e sem encostar em nenhum card */
+.seta {
+  grid-row: 1 / span 3;
+  align-self: center;
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  animation: seta-pulso 2.4s ease-out infinite;
+}
+.seta svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.seta:hover {
+  transform: scale(1.12);
+}
+.seta:active {
+  transform: scale(0.95);
+}
+.seta:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+@keyframes seta-pulso {
+  0% {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 0 0 2px rgba(11, 122, 117, 0.45),
+      0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 0 0 10px rgba(11, 122, 117, 0),
+      0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seta {
+    animation: none;
+  }
+}
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 auto;
+  height: calc(var(--img-h) + 58px);
+}
+.visual .img {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  height: var(--img-h);
+  width: 100%;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.visual .img svg,
+.visual .img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.controles {
+  display: flex;
+  gap: 8px;
+}
+.controles input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+.controles button {
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+.controles button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.console {
+  background: var(--con-bg);
+  color: var(--con-text);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  border-radius: 12px;
+  padding: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.console .l {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.console .dim {
+  color: var(--con-dim);
+}
+.console .warn {
+  color: #ffb454;
+}
+/* Cursor de terminal: bloco piscando no fim da última linha.
+   Só aparece no console que tiver a classe "ativo". */
+.console.ativo .l:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.4ch;
+  vertical-align: text-bottom;
+  /* Branco fixo e protegido de modos de cores forçadas do sistema/navegador */
+  background-color: #ffffff;
+  forced-color-adjust: none;
+  animation: cursor-piscar 1.06s steps(1, end) infinite;
+}
+@keyframes cursor-piscar {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console.ativo .l:last-child::after {
+    animation: none;
+  }
+}
+/* Reticências de "aguardando resposta" ao fim de uma mensagem */
+/* Os pontos somem e voltam de uma vez (sem esmaecer): 1, 2, 3 e some tudo. */
+.console .reticencias span {
+  animation: 1.6s step-end infinite;
+  /* Em fonte monoespaçada o ponto fica no meio de uma "casa" larga, o que
+     parece um espaço antes dele. Aqui cada ponto ocupa uma caixa estreita
+     e é deslocado para a esquerda, colando as reticências no texto. */
+  display: inline-block;
+  width: 0.3em;
+  text-indent: -0.2em;
+  white-space: nowrap;
+}
+.console .reticencias span:nth-child(1) {
+  animation-name: ponto-1;
+}
+.console .reticencias span:nth-child(2) {
+  animation-name: ponto-2;
+}
+.console .reticencias span:nth-child(3) {
+  animation-name: ponto-3;
+}
+@keyframes ponto-1 {
+  0% {
+    opacity: 0;
+  }
+  25%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ponto-2 {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ponto-3 {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console .reticencias span {
+    animation: none;
+  }
+}
+@media (max-width: 820px) {
+  html,
+  body {
+    height: auto;
+  }
+  body {
+    display: block;
+  }
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    grid-template-columns: none;
+    grid-row: auto;
+  }
+  .seta {
+    grid-row: auto;
+  }
+  .console {
+    min-height: 200px;
+  }
+  /* Em coluna única, a seta fica entre os cards apontando para baixo */
+  .seta svg {
+    transform: rotate(90deg);
+  }
+}
+.switch input:disabled {
+  cursor: not-allowed;
+}
